@@ -22,7 +22,9 @@ rejected). Prototype kept in `prototype/prototype.html`.
 
 ## Scoring and sharing
 
-- Leaderboard `splice`: misses ascending, then seconds ascending.
+- Leaderboard `splice`: misses ascending, then seconds ascending. Supabase
+  row: `('splice', 'asc', 'asc', min_score 0, max_score 999)`. min_score must
+  be 0 because a clean game scores 0.
   Display: `Clean · mm:ss` or `N misses · mm:ss`.
 - Share text is spoiler-free:
   `Splice #N ⭐⭐☆` / `4 words • 1 miss • 02:10` (+ `👀 theme` if peeked).
