@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Splice prototype</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&display=swap" rel="stylesheet">
+<style>
+  :root { --bg:#0e1214; --surface:#182024; --raised:#222c31; --accent:#ff8a3d; --ok:#4ade80; --bad:#f87171; --dim:#8fa1a8; --text:#eef4f6; }
+  * { box-sizing:border-box; }
+  body { margin:0; min-height:100vh; background:radial-gradient(600px 300px at 50% -60px, rgba(255,138,61,.16), transparent 70%), radial-gradient(500px 400px at 50% 110%, rgba(251,191,36,.06), transparent 70%), var(--bg); color:var(--text); font-family:'Fredoka',system-ui,sans-serif; display:flex; flex-direction:column; align-items:center; padding:24px 16px 40px; }
+  h1 { margin:0; font-size:1.6rem; letter-spacing:.06em; }
+  .logo { display:flex; align-items:center; font-size:2rem; font-weight:600; letter-spacing:.08em; line-height:1; }
+  .logo .b { color:var(--accent); margin-left:.08em; }
+  .logo .cut { width:3px; height:1.25em; margin:0 .14em 0 .06em; border-radius:2px; background:var(--accent); transform:rotate(18deg); box-shadow:0 0 8px var(--accent); }
+  .theme { margin:6px 0 4px; color:var(--dim); }
+  .theme b { color:var(--text); }
+  .meta { color:var(--dim); font-size:.9rem; margin-bottom:20px; }
+  .meta b { color:var(--text); }
+  .found { display:flex; flex-direction:column; gap:9px; margin-bottom:24px; padding:16px; border-radius:18px; background:linear-gradient(180deg, rgba(255,138,61,.06), rgba(255,255,255,.02)); border:1px solid #1f2a2f; }
+  .row { display:flex; gap:4px; }
+  .cell { position:relative; width:36px; height:44px; border-radius:8px; display:grid; place-items:center; font-size:1.3rem; font-weight:600; text-transform:uppercase; background:#141b1e; border:2px solid #222d32; color:transparent; }
+  .row:not(.done) .cell { background-image:linear-gradient(180deg, transparent 70%, rgba(255,138,61,.05)); }
+  .row.done .cell { background:var(--c); border-color:var(--c); color:#0e1214; box-shadow:inset 0 -3px 0 rgba(0,0,0,.2), 0 0 14px color-mix(in srgb, var(--c) 30%, transparent); }
+  .row.c0 { --c:#4ade80; } .row.c1 { --c:#fbbf24; } .row.c2 { --c:#38bdf8; } .row.c3 { --c:#2dd4bf; }
+  .row.done .cell.cut { margin-left:8px; }
+  .row.done .cell.cut::before { content:''; position:absolute; left:-8px; top:-5px; bottom:-5px; width:2px; border-radius:2px; background:#fff; transform:rotate(18deg); box-shadow:0 0 6px #fff; opacity:.85; }
+  .row.fresh .cell { animation:pop .5s cubic-bezier(.3,1.6,.5,1) both; animation-delay:calc(var(--i) * 45ms); }
+  @keyframes pop { 0% { transform:scale(.4) rotate(-8deg); opacity:0; } 100% { transform:none; opacity:1; } }
+  .won .row.done .cell { animation:wave 1.1s ease both; animation-delay:calc(var(--r) * 120ms + var(--i) * 40ms); }
+  @keyframes wave { 0%,100% { transform:none; } 40% { transform:translateY(-8px); } }
+  .build { position:relative; display:flex; gap:4px; min-height:60px; align-items:center; justify-content:center; padding:8px 14px; border-radius:14px; background:#10171a; border:2px solid #22303a; min-width:300px; margin-bottom:10px; box-shadow:inset 0 2px 10px rgba(0,0,0,.4); }
+  .build:empty::before { content:'tap pieces to splice'; color:#4b5d64; font-size:.9rem; letter-spacing:.04em; }
+  .build.shake { animation:shake .4s; border-color:var(--bad); }
+  @keyframes shake { 20%{transform:translateX(-6px)} 40%{transform:translateX(6px)} 60%{transform:translateX(-4px)} 80%{transform:translateX(3px)} }
+  .meter { display:flex; gap:4px; margin-bottom:22px; }
+  .meter span { width:26px; height:5px; border-radius:3px; background:#22303a; transition:background .2s, box-shadow .2s; }
+  .meter span.on { background:var(--accent); box-shadow:0 0 6px var(--accent); }
+  .tray { display:flex; flex-wrap:wrap; gap:10px 8px; justify-content:center; max-width:390px; }
+  .piece { position:relative; font:inherit; font-size:1.25rem; font-weight:600; letter-spacing:.12em; text-transform:uppercase; padding:10px 15px; border:0; color:var(--text); cursor:pointer; background:linear-gradient(180deg, #2c3a41, #222d33); border-radius:10px; box-shadow:inset 0 -3px 0 rgba(0,0,0,.3); transition:transform .15s, opacity .2s, filter .15s; }
+  .piece:hover { transform:translateY(-3px); filter:brightness(1.2); }
+  .piece:focus-visible { outline:2px solid var(--accent); outline-offset:2px; }
+  .piece:active { transform:translateY(0) scale(.95); }
+  .piece.in { background:linear-gradient(180deg, #ffb27a, var(--accent)); color:#0e1214; }
+  .piece.used { opacity:0; pointer-events:none; }
+  .piece.decoy { background:linear-gradient(180deg, #5b2f28, #3b2622); color:#ffd4cb; }
+  .tray.deal .piece { animation:deal .45s cubic-bezier(.3,1.4,.5,1) both; animation-delay:calc(var(--i) * 30ms); }
+  @keyframes deal { 0% { transform:translateY(16px) scale(.8); opacity:0; } 100% { transform:none; opacity:1; } }
+  .msg { min-height:1.5em; margin:18px 0 12px; color:var(--dim); text-align:center; }
+  .msg .win { color:var(--ok); font-weight:600; font-size:1.1rem; }
+  .btns { display:flex; gap:10px; flex-wrap:wrap; justify-content:center; }
+  button.b { font:inherit; padding:9px 16px; border-radius:999px; border:1px solid #33434a; background:var(--surface); color:var(--text); cursor:pointer; }
+  button.b:hover { border-color:var(--accent); }
+</style>
+</head>
+<body>
+<h1 class="logo" aria-label="Splice"><span aria-hidden="true">SPL</span><span class="cut" aria-hidden="true"></span><span class="b" aria-hidden="true">ICE</span></h1>
+<div class="theme">Theme: <b id="theme"></b></div>
+<div class="meta">Misses <b id="miss">0</b> &nbsp;·&nbsp; Time <b id="time">00:00</b> &nbsp;·&nbsp; Puzzle <b id="pnum">1</b></div>
+<div class="found" id="found"></div>
+<div class="build" id="build" aria-live="polite"></div>
+<div class="meter" id="meter" aria-hidden="true"></div>
+<div class="tray" id="tray"></div>
+<div class="msg" id="msg">Build four 7-letter words. Three pieces are decoys.</div>
+<div class="btns">
+  <button class="b" id="clear">Clear</button>
+  <button class="b" id="shuffle">Shuffle</button>
+  <button class="b" id="reveal">Show theme (+1 miss)</button>
+  <button class="b" id="next">Next puzzle</button>
+</div>
+<script>
+const PUZZLES = [{"theme": "Breakfast", "words": ["pancake", "oatmeal", "waffles", "sausage"], "pieces": ["pa", "nca", "ke", "oat", "me", "al", "wa", "ffl", "es", "sa", "us", "age"], "decoys": ["ddl", "rti", "ss"]}, {"theme": "Weather", "words": ["thunder", "drizzle", "tornado", "rainbow"], "pieces": ["th", "un", "der", "dr", "izz", "le", "to", "rna", "do", "ra", "in", "bow"], "decoys": ["ing", "bl", "ker"]}, {"theme": "Animals", "words": ["panther", "giraffe", "hamster", "dolphin"], "pieces": ["pa", "nt", "her", "gir", "af", "fe", "ham", "st", "er", "do", "lph", "in"], "decoys": ["ing", "ted", "pla"]}, {"theme": "Instruments", "words": ["trumpet", "piccolo", "bassoon", "ukulele"], "pieces": ["tr", "ump", "et", "pi", "cco", "lo", "bas", "so", "on", "uk", "ule", "le"], "decoys": ["est", "oub", "com"]}, {"theme": "Outer space", "words": ["jupiter", "eclipse", "gravity", "planets"], "pieces": ["ju", "pit", "er", "ecl", "ip", "se", "gr", "av", "ity", "pl", "an", "ets"], "decoys": ["ted", "cle", "ing"]}, {"theme": "The garden", "words": ["lettuce", "compost", "petunia", "trellis"], "pieces": ["le", "tt", "uce", "com", "po", "st", "pet", "un", "ia", "tre", "ll", "is"], "decoys": ["ing", "ers", "ure"]}];
+const LEN = 7;
+
+function rng(seed) { return () => { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+function shuffle(a, r = Math.random) { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+
+const $ = (id) => document.getElementById(id);
+let justFound = -1, themeShown = false, no = 0, P, pieces, order, build, found, misses, seconds, timer, won;
+
+function start(n) {
+  no = n; P = PUZZLES[n % PUZZLES.length];
+  const r = rng(n * 31 + 7);
+  pieces = [];
+  let wi = 0, at = 0;
+  P.pieces.forEach((text) => { pieces.push({ text, word: wi }); at += text.length; if (at === LEN) { wi++; at = 0; } });
+  P.decoys.forEach((text) => pieces.push({ text, word: -1 }));
+  pieces.forEach((p, i) => { p.id = i; p.used = false; });
+  themeShown = false;
+  order = shuffle(pieces.map((p) => p.id), r);
+  build = []; found = []; misses = 0; seconds = 0; won = false;
+  clearInterval(timer); timer = setInterval(() => { if (!won) { seconds++; $('time').textContent = fmt(seconds); } }, 1000);
+  $('theme').textContent = '???'; $('pnum').textContent = n + 1; $('time').textContent = '00:00';
+  $('msg').textContent = 'Build four 7-letter words. Three pieces are decoys.';
+  render(); deal();
+}
+const fmt = (s) => `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`;
+const buildText = () => build.map((id) => pieces[id].text).join('');
+
+function render() {
+  $('found').innerHTML = [0, 1, 2, 3].map((k) => {
+    const f = found[k];
+    if (!f) return `<div class="row">${'<div class="cell"></div>'.repeat(LEN)}</div>`;
+    const fresh = k === justFound ? ' fresh' : '';
+    const starts = new Set(f.ids.slice(1).map((id, j) => f.ids.slice(0, j + 1).reduce((s, x) => s + pieces[x].text.length, 0)));
+    return `<div class="row done c${k}${fresh}" style="--r:${k}">${[...f.word].map((ch, i) => `<div class="cell${starts.has(i) ? ' cut' : ''}" style="--i:${i}">${ch}</div>`).join('')}</div>`;
+  }).join('');
+  $('build').innerHTML = build.map((id) => `<button class="piece in" data-id="${id}" aria-label="Remove ${pieces[id].text}">${pieces[id].text}</button>`).join('');
+  const len = buildText().length;
+  $('meter').innerHTML = Array.from({ length: LEN }, (_, i) => `<span class="${i < len ? 'on' : ''}"></span>`).join('');
+  $('found').classList.toggle('won', won);
+  justFound = -1;
+  $('tray').innerHTML = order.map((id, n) => {
+    const p = pieces[id], cls = p.used || build.includes(id) ? ' used' : won && p.word === -1 ? ' decoy' : '';
+    return `<button class="piece${cls}" data-id="${id}" style="--i:${n}">${p.text}</button>`;
+  }).join('');
+  $('miss').textContent = misses;
+}
+
+function tapPiece(id) {
+  if (won) return;
+  if (build.includes(id)) { build = build.filter((x) => x !== id); return render(); }
+  if (buildText().length + pieces[id].text.length > LEN) { shake(); $('msg').textContent = `Too long. Words are ${LEN} letters.`; return; }
+  build.push(id); render();
+  const w = buildText();
+  if (w.length < LEN) return;
+  const wi = P.words.indexOf(w);
+  if (wi >= 0 && !found.some((f) => f.word === w)) {
+    build.forEach((x) => { pieces[x].used = true; });
+    found.push({ word: w, ids: build }); build = []; justFound = found.length - 1;
+    if (found.length === 4) return win();
+    $('msg').textContent = `${w.toUpperCase()}! ${4 - found.length} to go.`;
+  } else {
+    misses++; build = [];
+    $('msg').textContent = `${w.toUpperCase()} isn't one of today's words.`;
+    shake();
+  }
+  render();
+}
+function deal() { const t = $('tray'); t.classList.remove('deal'); void t.offsetWidth; t.classList.add('deal'); setTimeout(() => t.classList.remove('deal'), 900); }
+function shake() { const b = $('build'); b.classList.remove('shake'); void b.offsetWidth; b.classList.add('shake'); }
+function win() {
+  won = true; render();
+  const stars = misses === 0 ? 3 : misses <= 2 ? 2 : 1;
+  $('msg').innerHTML = `<span class="win">${'⭐'.repeat(stars)}${'☆'.repeat(3 - stars)} Spliced in ${fmt(seconds)}</span><br>Decoys: <b>${P.decoys.join(' ').toUpperCase()}</b>. Theme: <b>${P.theme}</b>.`;
+}
+
+document.addEventListener('click', (e) => { const b = e.target.closest('.piece'); if (b) tapPiece(+b.dataset.id); });
+$('clear').onclick = () => { build = []; render(); };
+$('shuffle').onclick = () => { order = shuffle(order.filter((id) => !pieces[id].used)); render(); deal(); };
+$('reveal').onclick = () => { if (themeShown || won) return; themeShown = true; misses++; $('theme').textContent = P.theme; render(); };
+$('next').onclick = () => start(no + 1);
+start(0);
+</script>
+</body>
+</html>

@@ -1,0 +1,76 @@
+/* Tutorial demos. Keyframes live here: CSS Modules rename them. */
+.join {
+  display: flex;
+  gap: 18px;
+  justify-content: center;
+  animation: closeGap 3.6s cubic-bezier(0.3, 0.7, 0.3, 1) infinite;
+}
+
+.piece {
+  font-family: 'Fredoka', sans-serif;
+  font-weight: 600;
+  font-size: 1.2rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: 8px 12px;
+  border-radius: 10px;
+  color: var(--text);
+  background: linear-gradient(180deg, #2c3a41, #222d33);
+  box-shadow: inset 0 -3px 0 rgba(0, 0, 0, 0.3);
+}
+
+.joining { animation: lockIn 3.6s ease infinite; }
+
+@keyframes closeGap {
+  0%, 20% { gap: 18px; }
+  45%, 90% { gap: 2px; }
+  100% { gap: 18px; }
+}
+@keyframes lockIn {
+  0%, 48% { background: linear-gradient(180deg, #2c3a41, #222d33); color: var(--text); transform: none; }
+  56% { transform: translateY(-4px); }
+  62%, 90% { background: #4ade80; color: #0e1214; transform: none; }
+  100% { background: linear-gradient(180deg, #2c3a41, #222d33); color: var(--text); }
+}
+
+/* Card 2 */
+.decoyWrap { display: flex; flex-direction: column; align-items: center; gap: 12px; }
+.miss { animation: closeGapMiss 3.2s cubic-bezier(0.3, 0.7, 0.3, 1) infinite; }
+@keyframes closeGapMiss {
+  0%, 20% { gap: 18px; transform: none; }
+  40% { gap: 2px; transform: none; }
+  46% { transform: translateX(-6px); }
+  52% { transform: translateX(6px); }
+  58% { transform: translateX(-3px); }
+  64%, 88% { gap: 2px; transform: none; }
+  100% { gap: 18px; }
+}
+.decoy { background: linear-gradient(180deg, #5b2f28, #3b2622); color: #ffd4cb; }
+.nope { font-size: 0.8rem; color: #fca5a5; animation: nope 3.2s ease infinite; }
+@keyframes nope {
+  0%, 42% { opacity: 0; }
+  48%, 88% { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+/* Card 3 */
+.score { display: flex; flex-direction: column; align-items: center; gap: 14px; }
+.theme { font-size: 0.95rem; color: var(--text-secondary); }
+.theme b { color: var(--text-dim); letter-spacing: 0.12em; }
+.buttons { display: flex; align-items: center; gap: 8px; }
+.btn {
+  width: 32px;
+  height: 32px;
+  display: grid;
+  place-items: center;
+  border-radius: 999px;
+  border: 1px solid var(--border-hover);
+  color: #fbbf24;
+}
+.stars { display: flex; gap: 2px; margin-left: 8px; color: #fbbf24; }
+
+@media (prefers-reduced-motion: reduce) {
+  .join, .joining, .miss, .nope { animation: none; }
+  .join { gap: 2px; }
+  .nope { opacity: 1; }
+}
