@@ -17,7 +17,8 @@ rejected). Prototype kept in `prototype/prototype.html`.
   joins). Anything else is a **miss** and the pieces go back.
 - The theme shows as `???`. Peeking costs one miss.
 - Stars: 3 for 0 misses, 2 for 1-2, 1 otherwise.
-- Shuffle reorders the bank and drops pieces already used, so gaps close.
+- Pieces leave the bank as soon as their word is found. Pieces in the build
+  leave a blank spot until removed. Shuffle reorders what's left.
 - Win reveals the decoys and the theme.
 
 ## Scoring and sharing

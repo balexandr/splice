@@ -125,6 +125,13 @@ describe('Splice app', () => {
     expect(screen.getAllByRole('button', { name: /^Add / }).filter((b) => !b.disabled)).toHaveLength(P.bank.length);
   });
 
+  it('a found word\'s pieces leave the bank right away', () => {
+    render(<App />);
+    spell(0);
+    const bank = screen.getByLabelText('Pieces');
+    expect(bank.querySelectorAll('button')).toHaveLength(P.bank.length - P.cuts[0].length);
+  });
+
   it('shuffle drops used pieces from the bank', () => {
     render(<App />);
     spell(0);

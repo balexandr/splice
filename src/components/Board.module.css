@@ -136,7 +136,8 @@
 .piece:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 
 .inTrack { background: linear-gradient(180deg, #ffb27a, var(--accent)); color: var(--on-accent); }
-.gone { opacity: 0; pointer-events: none; }
+/* visibility, not opacity: the deal animation's fill pins opacity at 1. */
+.gone { visibility: hidden; pointer-events: none; }
 .decoy { background: linear-gradient(180deg, #5b2f28, #3b2622); color: #ffd4cb; }
 .piece:disabled { cursor: default; }
 

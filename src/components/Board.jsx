@@ -68,8 +68,10 @@ export default function Board({ puzzle, found, build, order, lastAction, won, on
       </div>
 
       <div key={dealKey} className={`${styles.bank} ${styles.deal}`} aria-label="Pieces">
-        {order.map((id, n) => {
-          const gone = locked.has(id) || build.includes(id);
+        {order.filter((id) => !locked.has(id)).map((id, n) => {
+          // Pieces in a found word leave the bank; pieces in the build keep
+          // their spot (hidden) so the bank doesn't jump while you build.
+          const gone = build.includes(id);
           return (
             <button
               key={id}
