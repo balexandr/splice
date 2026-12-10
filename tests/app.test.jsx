@@ -98,6 +98,7 @@ describe('Splice app', () => {
     expect(saved().gameStatus).toBe('won');
     act(() => { vi.advanceTimersByTime(2000); });
     expect(screen.getByText('Seamless')).toBeTruthy();
+    expect(screen.getByRole('link', { name: /Play next: Pathways|All done today/ })).toBeTruthy();
     expect(recordHistory).toHaveBeenCalledTimes(1);
     expect(recordHistory).toHaveBeenCalledWith('splice', 'won', expect.stringMatching(/^Clean · /));
     expect(recordTodayShare).toHaveBeenCalledTimes(1);
