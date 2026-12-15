@@ -20,6 +20,7 @@ import { shareOrCopy } from './utils/share';
 import Presence from './components/Presence';
 import { haptic } from './utils/haptics';
 import BugReport from './components/BugReport';
+import { useShareAllCard } from './utils/useShareAllCard';
 
 const HOW_TO_PLAY_KEY = 'splice-how-to-play-seen';
 const WIN_SHEET_DELAY = 1600; // let the rows wave before the card covers them
@@ -129,7 +130,9 @@ function Game({ dateKey }) {
     setShareAllCount(getCompletedTodayCount(dateKey));
   }, [gameStatus, dateKey]);
 
+  const shareAllCard = useShareAllCard(dateKey, shareAllCount);
   const handleShareAll = async () => {
+    if (await shareAllCard.share()) return;
     const text = buildShareAllText(dateKey);
     if (!text || !(await shareOrCopy(text))) return;
     setShareAllCopied(true);
