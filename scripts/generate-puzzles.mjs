@@ -16,7 +16,11 @@
 // - Weekday bands: Mon/Tue easy (2 decoys), Wed/Thu medium (3), Fri/Sat
 //   hard (3, strongest traps), Sun tough (4, strongest traps).
 // - Themes rest 60+ days, words 150+ days (relaxed only if stuck).
-// Append-only: existing days are never changed unless --fresh.
+// - No piece (answer piece or decoy) reads as crude on its own tile (ASS,
+//   CUM...): BAD_PIECES.
+// Append-only: existing days are never changed unless --fresh, or
+// --redo-bad, which rebuilds FUTURE days that show a BAD_PIECES tile with
+// the same theme, words and band (today and earlier never change).
 import { readFileSync, writeFileSync, existsSync } from 'fs';
 import { THEMES } from './themes.mjs';
 import { TRAPS, DICT, isBlocked } from './words.mjs';
@@ -31,6 +35,10 @@ const BANDS = ['tough', 'easy', 'easy', 'medium', 'medium', 'hard', 'hard']; // 
 const DECOYS = { easy: 2, medium: 3, hard: 3, tough: 4 };
 
 const fresh = process.argv.includes('--fresh');
+const redoBad = process.argv.includes('--redo-bad');
+const BAD_PIECES = new Set(['ass', 'cum', 'tit', 'fag', 'sex', 'poo', 'pee', 'nig', 'jiz', 'kkk']);
+const hasBadPiece = (p) => [...p.cuts.flat(), ...p.decoys].some((x) => BAD_PIECES.has(x));
+const todayNY = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/New_York' }).format(new Date());
 
 // ── helpers ──────────────────────────────────────────────
 function rng(seed) { return () => { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
@@ -74,6 +82,7 @@ function makePuzzle(theme, words, band, r) {
   for (let attempt = 0; attempt < 60; attempt++) {
     const cuts = words.map((w) => chunk(w, SPLITS[Math.floor(r() * 3)]));
     const real = cuts.flat();
+    if (real.some((x) => BAD_PIECES.has(x))) continue;
     const realBag = counts(real);
 
     // Decoy candidates: a 2-3 letter chunk that, with real pieces, makes a
@@ -87,7 +96,7 @@ function makePuzzle(theme, words, band, r) {
         if (missing.length === 1 && !realBag[missing[0]]) (traps[missing[0]] ||= new Set()).add(w);
       }
     }
-    let ranked = Object.entries(traps).map(([d, ws]) => ({ d, ws: [...ws].sort() }));
+    let ranked = Object.entries(traps).filter(([d]) => !BAD_PIECES.has(d)).map(([d, ws]) => ({ d, ws: [...ws].sort() }));
     ranked = band === 'hard' || band === 'tough'
       ? ranked.sort((a, b) => b.ws.length - a.ws.length || (a.d < b.d ? -1 : 1))
       : shuffle(ranked.sort((a, b) => (a.d < b.d ? -1 : 1)), r);
@@ -135,6 +144,15 @@ const note = (d, p) => { themeLast[p.theme] = d; p.words.forEach((w) => { wordLa
 
 let reviews = [];
 for (let d = EPOCH; d <= END; d = addDays(d, 1)) {
+  if (existing[d] && redoBad && d > todayNY && hasBadPiece(existing[d])) {
+    const p = existing[d];
+    const theme = themes.find((t) => t.name === p.theme);
+    const made = makePuzzle(theme, p.words, p.band, rng(seedOf(`${d}:redo`)));
+    if (!made) throw new Error(`${d}: could not rebuild ${p.words.join(' ')}`);
+    out[d] = made; note(d, made);
+    reviews.push(`${d} ${made.band.padEnd(6)} ${made.theme.padEnd(18)} ${made.words.join(' ')} | decoys ${made.decoys.join(' ')} -> ${made.traps.map((t) => t.join('/')).join(', ')}`);
+    continue;
+  }
   if (existing[d]) { out[d] = existing[d]; note(d, existing[d]); continue; }
   const r = rng(seedOf(d));
   const band = BANDS[new Date(`${d}T12:00:00Z`).getUTCDay()];
@@ -167,7 +185,11 @@ for (let d = EPOCH; d <= END; d = addDays(d, 1)) {
 // Strip review-only fields before saving.
 const saved = Object.fromEntries(Object.entries(out).map(([d, { traps, ...p }]) => [d, p]));
 writeFileSync(OUT, JSON.stringify(saved, null, 0).replace(/},"/g, '},\n"') + '\n');
-writeFileSync(new URL('./review.txt', import.meta.url), reviews.join('\n') + '\n');
+// review.txt keeps every day; new or rebuilt days replace their old line.
+const REVIEW = new URL('./review.txt', import.meta.url);
+const log = new Map((existsSync(REVIEW) && !fresh ? readFileSync(REVIEW, 'utf8').split('\n').filter(Boolean) : []).map((l) => [l.slice(0, 10), l]));
+for (const l of reviews) log.set(l.slice(0, 10), l);
+writeFileSync(REVIEW, [...log.keys()].sort().map((k) => log.get(k)).join('\n') + '\n');
 
 const days = Object.keys(saved);
 const themeCount = counts(days.map((d) => saved[d].theme));

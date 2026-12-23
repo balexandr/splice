@@ -27,6 +27,17 @@ function spellings(word, bag) {
 }
 const key = (arr) => [...arr].sort().join('|');
 
+// Tiles that read as crude on their own. Days already live on 2026-12-23
+// were checked and had none; every later day must stay clean.
+const BAD_PIECES = new Set(['ass', 'cum', 'tit', 'fag', 'sex', 'poo', 'pee', 'nig', 'jiz', 'kkk']);
+
+describe('clean tiles', () => {
+  it('no answer piece or decoy reads as crude', () => {
+    const bad = entries.filter(([, p]) => [...p.cuts.flat(), ...p.decoys].some((x) => BAD_PIECES.has(x))).map(([d]) => d);
+    expect(bad).toEqual([]);
+  });
+});
+
 describe('puzzle calendar', () => {
   it('starts at the epoch and has no gaps', () => {
     expect(entries[0][0]).toBe(EPOCH);

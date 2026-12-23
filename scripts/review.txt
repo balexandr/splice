@@ -10,15 +10,15 @@
 2026-12-17 medium Summer             holiday seaside sandals camping | decoys wea ult sti -> weasels, assault, casting
 2026-12-18 hard   Medicine           patient bandage tablets doctors | decoys bla ca cco -> blatant, capable, tobacco
 2026-12-19 hard   Online             malware upgrade network desktop | decoys rds ci cla -> rewards/upwards, decimal, declare
-2026-12-20 tough  Big cats           leopard cougars panther bobcats | decoys ade ate ath bbl -> leaders, operate, leather, cobbler
+2026-12-20 tough  Wild cats          leopard cougars panther bobcats | decoys ade ate ath bbl -> leaders, operate, leather, cobbler
 2026-12-21 easy   Toys               frisbee jigsaws balloon rattles | decoys led se -> rattled, settles
-2026-12-22 easy   Science lab        isotope element pipette protons | decoys ein ect -> protein, protect
-2026-12-23 medium Tabletop games     croquet pinball marbles canasta | decoys nag hes ga -> manages, crashes, garbles
+2026-12-22 easy   Science            isotope element pipette protons | decoys ein ect -> protein, protect
+2026-12-23 medium Classic games      croquet pinball marbles canasta | decoys nag hes ga -> manages, crashes, garbles
 2026-12-24 medium School             erasers markers library lockers | decoys hac ear sil -> hackers, earlier, sillier
 2026-12-25 hard   Christmas          candles snowman chimney wreaths | decoys ag anc ang -> manages, chances, changes
 2026-12-26 hard   Prehistoric        caveman mammoth extinct raptors | decoys cto doc dri -> vectors, doctors, drivers
 2026-12-27 tough  Kitchen gear       kettles blender spatula toaster | decoys adh ali bot cam -> adheres, aliases, bottles, cameras
-2026-12-28 easy   Time of day        seconds minutes morning century | decoys jam cum -> jamming, cumming
+2026-12-28 easy   Time               seconds minutes morning century | decoys pyi ope -> copying, opening
 2026-12-29 easy   Shades             scarlet fuchsia mustard caramel | decoys hol les -> scholar, muscles
 2026-12-30 medium Books              publish memoirs preface journal | decoys nso con ey -> censors, conceal/concern, journey
 2026-12-31 medium Drinks             frappes punches nectars coffees | decoys cha rne li -> chances, corners, applies
@@ -45,7 +45,7 @@
 2027-01-21 medium At the beach       sunburn pebbles surfers seaweed | decoys gar ena pre -> garbled/garbles, enabled/enables, prefers
 2027-01-22 hard   Architecture       portico cornice balcony steeple | decoys ard art den -> bastard, startle, dentist
 2027-01-23 hard   Jewelry            chokers lockets bangles earring | decoys pa cat ad -> packets/packing/parsing, catches/locates, loading
-2027-01-24 tough  Reptiles           iguanas rattler turtles pythons | decoys ass bo des led -> assigns, bottles, designs, rattled
+2027-01-24 tough  Reptiles           iguanas rattler turtles pythons | decoys cha des ed es -> charter, designs, rattled, rattles
 2027-01-25 easy   Outer space        gravity quasars eclipse planets | decoys ali ins -> quality, insects
 2027-01-26 easy   Virtues            honesty courage loyalty justice | decoys ing nce -> costing, conceal
 2027-01-27 medium Music              encores quartet harmony concert | decoys mpa oki ign -> company, cookies, ignores
@@ -75,12 +75,12 @@
 2027-02-20 hard   Electricity        sockets outlets wattage charger | decoys aic ed enl -> archaic, watched, enlarge
 2027-02-21 tough  The office         binders invoice folders stapler | decoys ale ast aye con -> dealers, plaster, players, concede
 2027-02-22 easy   Footwear           brogues sneaker loafers booties | decoys suf ggl -> suffers, boggles
-2027-02-23 easy   The Arctic         puffins huskies penguin caribou | decoys bar ppi -> barking/barring, ripping
+2027-02-23 easy   The poles          puffins huskies penguin caribou | decoys bar ppi -> barking/barring, ripping
 2027-02-24 medium Herbs and spices   vanilla oregano paprika parsley | decoys ous the do -> various, gathers, dollars
 2027-02-25 medium Feelings           despair furious elation delight | decoys emo edi vio -> emotion, edition, devious
 2027-02-26 hard   Family             grandma sisters cousins newborn | decoys cor ma mbi -> corners, masters, combine
 2027-02-27 hard   Pets               puppies kittens rabbits gerbils | decoys ach ave cou -> teaches, average, courage
-2027-02-28 tough  Dogs               terrier spaniel pointer poodles | decoys ach han adh ap -> teacher/teaches, handler/handles, adheres, appoint
+2027-02-28 tough  Dogs               terrier spaniel pointer poodles | decoys ach ap ba ca -> teacher, appoint, barrier, carrier
 2027-03-01 easy   Trees              sequoia redwood hemlock cypress | decoys ads sto -> rereads, restore
 2027-03-02 easy   The garden         trellis sprouts compost lettuce | decoys act ers -> compact, letters
 2027-03-03 medium At the movies      villain musical sequels actress | decoys med rec top -> medical, recalls, topical
@@ -95,12 +95,12 @@
 2027-03-12 hard   Flowers            jasmine poppies daisies begonia | decoys cap edl elf -> escapes, needles, oneself
 2027-03-13 hard   Medicine           therapy scalpel capsule splints | decoys ab bmi bul -> capable, submits, bullets
 2027-03-14 tough  Online             storage browser program account | decoys ed agg ana art -> browsed/counted, stagger, anagram, starter
-2027-03-15 easy   Science lab        neutron microbe formula reagent | decoys ver ing -> forever, forming
+2027-03-15 easy   Science            neutron microbe formula reagent | decoys ver ing -> forever, forming
 2027-03-16 easy   School             algebra crayons diploma pencils | decoys rit yst -> marital, crystal
 2027-03-17 medium Kitchen gear       skillet platter saucers cleaver | decoys ned red ean -> cleaned, cleared, cleaner
-2027-03-18 medium Time of day        tonight sundown weekend evening | decoys spe cun shi -> suspend, cunning, shining
+2027-03-18 medium Time               tonight sundown weekend evening | decoys spe cun shi -> suspend, cunning, shining
 2027-03-19 hard   Books              fiction chapter sonnets diaries | decoys ver ad adv -> diverts/verdict, adapter, adverts
-2027-03-20 hard   Pirates            corsair cutlass parrots galleon | decoys ate car ect -> collate, carrots, collect
+2027-03-20 hard   Pirates            corsair cutlass parrots galleon | decoys car en ha -> carrots, parents, haircut
 2027-03-21 tough  World cities       caracas bangkok nairobi jakarta | decoys cki asi ddi ent -> backing/tacking, biasing, bidding, tangent
 2027-03-22 easy   Instruments        bagpipe bassoon timpani trumpet | decoys sta men -> station, mention
 2027-03-23 easy   Money              pension nickels fortune lottery | decoys ten gna -> tension, signals
@@ -139,14 +139,14 @@
 2027-04-25 tough  Herbs and spices   chervil saffron caraway cayenne | decoys eew ick kit to -> freeway, chicken, kitchen, cartoon
 2027-04-26 easy   Feelings           sadness jealous nervous excited | decoys wit utr -> witness, neutral
 2027-04-27 easy   Family             grandpa nephews parents toddler | decoys vi wed -> reviews, renewed
-2027-04-28 medium Big cats           ocelots cheetah caracal leopard | decoys tic gic rro -> optical, logical, carrots
+2027-04-28 medium Wild cats          ocelots cheetah caracal leopard | decoys tic gic rro -> optical, logical, carrots
 2027-04-29 medium Dogs               samoyed mastiff whippet bulldog | decoys fli swa wra -> flipped, swapped, wrapped
 2027-04-30 hard   Trees              juniper buckeye hickory dogwood | decoys che qui rsh -> checker, quicker, worship
 2027-05-01 hard   The garden         weeding planter orchard harvest | decoys cou ndl poi -> counted/counter, handled/handler, pointed/pointer
 2027-05-02 tough  At the movies      popcorn cartoon trailer matinee | decoys air ers ing ion -> airport, porters, porting, portion
 2027-05-03 easy   Hobbies            origami carving collage fishing | decoys ar pu -> gearing, pushing
 2027-05-04 easy   Toys               puppets puzzles whistle balloon | decoys out pri -> outputs, priests
-2027-05-05 medium Tabletop games     mahjong pinball canasta croquet | decoys les jum kee -> mangles, jumping, keeping
+2027-05-05 medium Classic games      mahjong pinball canasta croquet | decoys les jum kee -> mangles, jumping, keeping
 2027-05-06 medium Countries          ireland vietnam denmark germany | decoys com spa nds -> command, despair, demands
 2027-05-07 hard   Royalty            scepter majesty emperor empress | decoys ada att cha -> adapter, attempt, chapter
 2027-05-08 hard   Sports             fencing cricket surfing bowling | decoys ace dan for -> surface, dancing, forcing
@@ -162,20 +162,20 @@
 2027-05-18 easy   Online             website desktop network malware | decoys ti si -> destine, resides
 2027-05-19 medium Italian food       lasagna gnocchi calzone cannoli | decoys mac ng inc -> machine, calling, incline
 2027-05-20 medium The desert         aridity drought mirages lizards | decoys qua ber br -> quality, liberty, brought
-2027-05-21 hard   Science lab        beakers protons isotope pipette | decoys aye cen des -> prayers, centers, despite
+2027-05-21 hard   Science            beakers protons isotope pipette | decoys aye cen des -> prayers, centers, despite
 2027-05-22 hard   Sailing            voyages harbors rigging regatta | decoys ck ng st -> hacking/tacking, hanging/ringing, stating/tasting
 2027-05-23 tough  School             student library erasers lockers | decoys fen rve al ce -> defense/fenders, deserve/servers, dealers, centers
 2027-05-24 easy   Jungle             tropics gorilla jaguars toucans | decoys cal hed -> topical, touched
 2027-05-25 easy   More jobs          jeweler pianist fireman soldier | decoys cle fun -> cleaner, funnier
 2027-05-26 medium Kitchen gear       toaster spatula kettles blender | decoys cob gar ra -> cobbler, garbles, rattles
-2027-05-27 medium Time of day        sunrise seconds minutes morning | decoys py tu tt -> copying, turning, setting
-2027-05-28 hard   Winter             mittens snowman frosted icicles | decoys arv ass oth -> starved/starves, classed/classes, clothed/clothes
+2027-05-27 medium Time               sunrise seconds minutes morning | decoys py tu tt -> copying, turning, setting
+2027-05-28 hard   Winter             mittens snowman frosted icicles | decoys ag gl not -> managed/manages, mangled/mangles, noticed/notices
 2027-05-29 hard   Books              authors publish memoirs preface | decoys su ct de -> presume/supreme, factors, precede
 2027-05-30 tough  Nuts               walnuts coconut peanuts almonds | decoys ce dan dem exp -> conceal, pedants, demands, expands
 2027-05-31 easy   Pirates            plunder anchors captain cannons | decoys sca pe -> scanner, persons
 2027-06-01 easy   Breakfast          pancake biscuit oatmeal sausage | decoys bb ing -> cabbage, causing
 2027-06-02 medium World cities       toronto beijing glasgow belfast | decoys num uri uti -> numbest, tourist, routing
-2027-06-03 medium Camping            bonfire canteen blanket compass | decoys any bin nse -> company, cabinet, consent
+2027-06-03 medium Camping            bonfire canteen blanket compass | decoys dle nd ct -> endless, contend, compact
 2027-06-04 hard   Instruments        cymbals marimba piccolo ukulele | decoys gib ine mpi -> legible, combine, compile
 2027-06-05 hard   Track and field    javelin hurdles podiums runners | decoys cou def dex -> courses, defines, indexes
 2027-06-06 tough  Money              deposit pennies dollars receipt | decoys duc fin vis ach -> deduces/reduces, defines/refines, devises/revises, reaches
@@ -194,7 +194,7 @@
 2027-06-19 hard   Candy              praline gumdrop toffees truffle | decoys ess ged ges -> oppress, alleged, alleges
 2027-06-20 tough  Footwear           oxfords sandals brogues booties | decoys acc cap ess ggl -> accords, escapes, guesses, boggles
 2027-06-21 easy   Architecture       columns portico steeple balcony | decoys rai mpi -> strains, compile
-2027-06-22 easy   The Arctic         glacier caribou huskies penguin | decoys ri asi -> carrier, erasing
+2027-06-22 easy   The poles          glacier caribou huskies penguin | decoys ri asi -> carrier, erasing
 2027-06-23 medium Pets               hamster ferrets rabbits kittens | decoys gov adv div -> governs, adverts, diverts
 2027-06-24 medium Outer space        mercury rockets planets gravity | decoys ted po pa -> granted/planted, pockets, packets
 2027-06-25 hard   Virtues            honesty justice loyalty courage | decoys nge arv ave -> longest/strange, starves, average
@@ -209,7 +209,7 @@
 2027-07-04 tough  Tools              pickaxe crowbar chisels spanner | decoys ged ges aic ces -> changed/charged, changes/charges, archaic, chances
 2027-07-05 easy   Countries          jamaica bolivia lebanon austria | decoys uti ned -> caution, trained
 2027-07-06 easy   Birds              pelican swallow peacock sparrow | decoys ber ter -> liberal, literal
-2027-07-07 medium Car parts          chassis airbags pistons battery | decoys ig but fac -> assigns, buttons, factory
+2027-07-07 medium Car parts          chassis airbags pistons battery | decoys des lis ola -> despite, listens, isolate
 2027-07-08 medium Sea life           dolphin anemone sardine manatee | decoys ent cli omy -> eminent, incline, anatomy
 2027-07-09 hard   Castles            dungeon dragons archers turrets | decoys ade aso ave -> headers/readers, reasons, heavens
 2027-07-10 hard   Desserts           sherbet parfait pudding brownie | decoys wa ack ak -> waiting/washing, bracket, shaking
@@ -225,7 +225,7 @@
 2027-07-20 easy   Family             brother grandma sisters cousins | decoys eby con -> thereby, consist
 2027-07-21 medium Dogs               maltese beagles poodles spaniel | decoys pur com sid -> purpose, becomes/compose, besides
 2027-07-22 medium Trees              conifer hemlock cypress sequoia | decoys che qui bbl -> checker, quicker, cobbler
-2027-07-23 hard   The garden         flowers sprouts compost trellis | decoys ing art ass -> costing/flowing, artists, assists
+2027-07-23 hard   The garden         flowers sprouts compost trellis | decoys ing iti led -> costing, elitist, spelled
 2027-07-24 hard   More jobs          builder chemist referee realtor | decoys ed act bui -> ordered/reached, reactor, rebuilt
 2027-07-25 tough  At the movies      theater actress villain sequels | decoys age app ave ben -> village, appeals, travels, beneath
 2027-07-26 easy   Hobbies            crochet beading pottery reading | decoys ly lo -> readily, loading
@@ -239,15 +239,15 @@
 2027-08-03 easy   Mystery            suspect mystery verdict burglar | decoys rg ain -> surgery, sustain
 2027-08-04 medium Flowers            dahlias jasmine begonia poppies | decoys hed rti rt -> smashed, portion, inertia
 2027-08-05 medium Medicine           doctors patient splints therapy | decoys ram ing lla -> rampant, parsing, dollars
-2027-08-06 hard   Big cats           bobcats panther cougars cheetah | decoys ers adv amb -> bothers/gathers, adverts, chamber
+2027-08-06 hard   Wild cats          bobcats panther cougars cheetah | decoys ers adv amb -> bothers/gathers, adverts, chamber
 2027-08-07 hard   Online             upgrade program account browser | decoys ed ana bie -> browsed/counted/granted, anagram, ambient
-2027-08-08 tough  Science lab        element reagent neutron formula | decoys al ega ex tan -> neutral, elegant, extreme, tangent
+2027-08-08 tough  Science            element reagent neutron formula | decoys al ega ex tan -> neutral, elegant, extreme, tangent
 2027-08-09 easy   School             markers pencils diploma crayons | decoys com ts -> compels, markets
 2027-08-10 easy   Kitchen gear       platter skillet cleaver saucers | decoys plo mu -> plotter, mutters
-2027-08-11 medium Time of day        century sundown weekend evening | decoys des le fu -> descend, lending, funding
+2027-08-11 medium Time               century sundown weekend evening | decoys des le fu -> descend, lending, funding
 2027-08-12 medium Books              journal chapter diaries sonnets | decoys pri fem rec -> priests, females, directs
-2027-08-13 hard   Tabletop games     marbles canasta croquet mahjong | decoys rri tch ank -> carries/marries, catches/matches, blanket
-2027-08-14 hard   Pirates            pistols corsair parrots cutlass | decoys ard car en -> custard, carrots, parents
+2027-08-13 hard   Classic games      marbles canasta croquet mahjong | decoys rri tch ank -> carries/marries, catches/matches, blanket
+2027-08-14 hard   Pirates            pistols corsair parrots cutlass | decoys age ca cke -> passage, carrots, packets
 2027-08-15 tough  World cities       karachi jakarta nairobi caracas | decoys ing log mer net -> biasing, catalog, cameras, cabinet
 2027-08-16 easy   Instruments        bassoon trumpet timpani bagpipe | decoys ive ing -> passive, passing
 2027-08-17 easy   Prehistoric        caveman raptors extinct fossils | decoys att que -> attempt, antique
@@ -288,7 +288,7 @@
 2027-09-21 easy   Italian food       ravioli risotto polenta calzone | decoys lly ts -> totally, talents
 2027-09-22 medium Herbs and spices   parsley chervil caraway cayenne | decoys ree cor win -> careers, corners, winners
 2027-09-23 medium Feelings           elation delight furious sadness | decoys se er rly -> serious, lighter, elderly
-2027-09-24 hard   Family             newborn toddler parents nephews | decoys adv ass cke -> adverts, asserts, packets
+2027-09-24 hard   Family             newborn toddler parents nephews | decoys avi com cov -> heavier, compare, recover
 2027-09-25 hard   More jobs          curator athlete florist sheriff | decoys ing ard che -> stating/testing, custard, richest
 2027-09-26 tough  Dogs               pointer terrier bulldog whippet | decoys ap bar car cou -> appoint, barrier, carrier, courier
 2027-09-27 easy   Trees              redwood buckeye hickory juniper | decoys cov che -> recover, checker
@@ -312,13 +312,13 @@
 2027-10-15 hard   Online             storage malware website desktop | decoys con ing be -> consist/contest, storing/testing, besides
 2027-10-16 hard   Breakfast          granola waffles biscuit oatmeal | decoys ba ing ted -> baffles, waiting, granted
 2027-10-17 tough  Camping            matches hatchet lantern compass | decoys age al anc ang -> passage, eternal, chances, changes
-2027-10-18 easy   Science lab        microbe isotope protons pipette | decoys ola des -> isolate, despite
+2027-10-18 easy   Science            microbe isotope protons pipette | decoys ola des -> isolate, despite
 2027-10-19 easy   Track and field    sprints javelin runners podiums | decoys cto ion -> vectors, version
 2027-10-20 medium School             algebra library lockers erasers | decoys ber ha ter -> liberal, hackers, literal
 2027-10-21 medium At the beach       seaweed surfers pebbles bikinis | decoys rve nri cc -> servers, sunrise, succeed
 2027-10-22 hard   Jewelry            bangles lockets chokers earring | decoys mar anc ang -> markers/markets, chances, changes
 2027-10-23 hard   Kitchen gear       blender kettles spatula toaster | decoys agg art bo -> stagger, starter, bottles
-2027-10-24 tough  Time of day        tonight seconds minutes morning | decoys nce al an ar -> concern/essence, sealing, moaning, seminar
+2027-10-24 tough  Time               tonight seconds minutes morning | decoys nce al an ar -> concern/essence, sealing, moaning, seminar
 2027-10-25 easy   Reptiles           rattler lizards pythons turtles | decoys day ha -> holiday, hazards
 2027-10-26 easy   Books              fiction authors preface publish | decoys lte bil -> filters, billion
 2027-10-27 medium Fruit              kumquat peaches oranges bananas | decoys pin wat tou -> pinches, watches, touches
@@ -330,7 +330,7 @@
 2027-11-02 easy   Footwear           loafers sneaker slipper oxfords | decoys sp app -> speaker, appears
 2027-11-03 medium Money              fortune lottery pennies dollars | decoys cat ba rri -> locates, battery, lorries
 2027-11-04 medium Fantasy            sorcery griffin goblins potions | decoys na wea poi -> nations, weapons, poisons
-2027-11-05 hard   The Arctic         puffins caribou glacier huskies | decoys ri adh ass -> carrier/carries, adheres, glasses
+2027-11-05 hard   The poles          puffins caribou glacier huskies | decoys rri adh ddl -> carrier/carries, adheres, fiddles
 2027-11-06 hard   US cities          memphis seattle atlanta phoenix | decoys cks ds wh -> attacks, islands, whistle
 2027-11-07 tough  Landforms          geysers prairie deserts ravines | decoys duc fec fen rve -> deduces/induces, defects/infects, defense/fenders, deserve/servers
 2027-11-08 easy   Shapes             polygon decagon rhombus circles | decoys vis cod -> devises, decodes
@@ -342,11 +342,11 @@
 2027-11-14 tough  Toys               puzzles puppets whistle scooter | decoys at key led mu -> scatter, whiskey, puzzled, muscles
 2027-11-15 easy   Clothes            sweater sandals blouses bandana | decoys tiv ess -> natives, blesses
 2027-11-16 easy   Summer             swimmer seaside picnics camping | decoys nk hap -> sinking, happier
-2027-11-17 medium Big cats           leopard caracal ocelots cheetah | decoys ro mir toi -> carrots, miracle, toilets
+2027-11-17 medium Wild cats          leopard caracal ocelots cheetah | decoys ro mir toi -> carrots, miracle, toilets
 2027-11-18 medium Architecture       rotunda balcony columns steeple | decoys ted mpi sso -> counted, compile, lessons
 2027-11-19 hard   Outer space        neptune meteors mercury gravity | decoys cor far mbe -> corners, farmers, members
 2027-11-20 hard   Virtues            honesty courage justice loyalty | decoys ing nge are -> costing/nesting, congest/longest, nearest
-2027-11-21 tough  Tabletop games     pinball canasta mahjong croquet | decoys ili bli cki dum -> mailing/nailing, cabling, picking, dumping
+2027-11-21 tough  Classic games      pinball canasta mahjong croquet | decoys ili bli cki dum -> mailing/nailing, cabling, picking, dumping
 2027-11-22 easy   Music              sonatas refrain harmony ballads | decoys ed far -> refined, insofar
 2027-11-23 easy   The farm           combine turkeys stables pasture | decoys ach upl -> reaches, couples
 2027-11-24 medium More jobs          pianist jeweler fireman soldier | decoys oth ght it -> another, fighter, elitist
@@ -391,13 +391,13 @@
 2028-01-02 tough  Medicine           surgery tablets splints patient | decoys ck bmi cap cer -> packets/tickets, submits, captain, certain
 2028-01-03 easy   Drinks             coffees seltzer frappes cordial | decoys eez nci -> freezes, concise
 2028-01-04 easy   Online             network upgrade program browser | decoys ovi th -> provide, brother
-2028-01-05 medium Science lab        beakers formula element neutron | decoys ath win al -> beneath, winners, neutral
+2028-01-05 medium Science            beakers formula element neutron | decoys ath win al -> beneath, winners, neutral
 2028-01-06 medium School             student crayons diploma markers | decoys po ude ing -> posters, loudest, marking
 2028-01-07 hard   Kitchen gear       saucers platter skillet cleaver | decoys as aye ean -> plaster, players, cleaner
-2028-01-08 hard   Time of day        sunrise evening century sundown | decoys tt abs al -> dotting/setting, absence, sealing
+2028-01-08 hard   Time               sunrise evening century sundown | decoys tt abs al -> dotting/setting, absence, sealing
 2028-01-09 tough  Books              memoirs journal sonnets diaries | decoys ing cal ck dul -> dialing/morning, medical, sockets, modules
 2028-01-10 easy   Countries          ireland germany vietnam denmark | decoys ate ets -> mandate, markets
-2028-01-11 easy   Pirates            captain parrots pistols cutlass | decoys ser cke -> inserts, packets
+2028-01-11 easy   Pirates            captain parrots pistols cutlass | decoys ing ren -> passing, parents
 2028-01-12 medium World cities       belfast caracas jakarta nairobi | decoys ter ted use -> starter, rotated/started, because
 2028-01-13 medium Instruments        bagpipe trumpet timpani bassoon | decoys sta por sec -> station, portion, section
 2028-01-14 hard   Bakery             strudel pretzel muffins brioche | decoys ack ch end -> bracket, stretch, pretend
@@ -450,7 +450,7 @@
 2028-03-01 medium Nuts               walnuts coconut cashews almonds | decoys ion rro rto -> caution, carrots, cartoon
 2028-03-02 medium Royalty            palaces emperor empress dynasty | decoys mic lty gla -> dynamic, penalty, glasses
 2028-03-03 hard   Sports             curling surfing archery bowling | decoys is st ace -> arising/issuing, listing/staring, surface
-2028-03-04 hard   Breakfast          sausage pancake crumpet waffles | decoys tch ash ass -> patches/watches, crashes, assumes
+2028-03-04 hard   Breakfast          sausage pancake crumpet waffles | decoys ba bba bin -> baffles, cabbage, cabinet
 2028-03-05 tough  Candy              gummies brittle bonbons caramel | decoys les dg ers ess -> bottles/rattles, bridges, letters, guesses
 2028-03-06 easy   Construction       plaster framing drywall rafters | decoys eei ini -> freeing, raining
 2028-03-07 easy   Vehicles           trolley taxicab caravan airship | decoys imp wo -> impairs, worship
@@ -462,13 +462,13 @@
 2028-03-13 easy   Online             account desktop storage website | decoys lar pro -> largest, protest
 2028-03-14 easy   Track and field    hurdles javelin podiums sprints | decoys goo vit -> goodies, invites
 2028-03-15 medium At the beach       sandbar snorkel sunburn seaweed | decoys nri ded cc -> sunrise, awarded, succeed
-2028-03-16 medium Science lab        reagent pipette microbe isotope | decoys ins ola cur -> inspire, isolate, current
+2028-03-16 medium Science            reagent pipette microbe isotope | decoys ins ola cur -> inspire, isolate, current
 2028-03-17 hard   Jewelry            pendant chokers lockets bangles | decoys cat anc ang -> catches/locates, chances, changes
 2028-03-18 hard   School             pencils algebra erasers lockers | decoys hac smo we -> hackers, smokers, weasels
-2028-03-19 tough  Reptiles           caimans iguanas rattler pythons | decoys ass des ers led -> assigns, designs, matters, rattled
+2028-03-19 tough  Reptiles           caimans iguanas rattler pythons | decoys des ers led les -> designs, matters, rattled, rattles
 2028-03-20 easy   Fruit              avocado apricot raisins bananas | decoys cha ng -> chaotic, raising
 2028-03-21 easy   Kitchen gear       spatula toaster blender kettles | decoys cod agg -> encodes, stagger
-2028-03-22 medium Time of day        weekend morning tonight seconds | decoys goi ani ti -> ongoing, moaning, section
+2028-03-22 medium Time               weekend morning tonight seconds | decoys wa est ing -> warning, congest, sending
 2028-03-23 medium Pets               hamster rabbits turtles lizards | decoys upw nge qu -> upwards, arrange, quarter
 2028-03-24 hard   Books              chapter authors publish preface | decoys ada aye cob -> adapter, prayers, cobbler
 2028-03-25 hard   Cheese             gruyere havarti cheddar ricotta | decoys amm biz ets -> grammar, bizarre, regrets
@@ -477,4 +477,4 @@
 2028-03-28 easy   World cities       karachi toronto bangkok glasgow | decoys re fas -> reactor, fashion
 2028-03-29 medium More jobs          florist athlete curator sheriff | decoys tou ard rew -> tourist, custard, rewrite
 2028-03-30 medium Instruments        piccolo marimba ukulele cymbals | decoys ani com nua -> animals, compile, manuals
-2028-03-31 hard   The Arctic         caribou glacier puffins huskies | decoys rri adh gov -> carrier/carries, adheres, governs
+2028-03-31 hard   The poles          caribou glacier puffins huskies | decoys rri adh gov -> carrier/carries, adheres, governs
