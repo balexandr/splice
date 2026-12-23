@@ -31,6 +31,10 @@ const key = (arr) => [...arr].sort().join('|');
 // were checked and had none; every later day must stay clean.
 const BAD_PIECES = new Set(['ass', 'cum', 'tit', 'fag', 'sex', 'poo', 'pee', 'nig', 'jiz', 'kkk']);
 
+// Words cut from a theme for being too obscure (2026-12-23) stay valid on
+// days that had already gone out by then.
+const RETIRED = { '2026-12-22': ['isotope', 'pipette'], '2026-12-23': ['canasta'] };
+
 describe('clean tiles', () => {
   it('no answer piece or decoy reads as crude', () => {
     const bad = entries.filter(([, p]) => [...p.cuts.flat(), ...p.decoys].some((x) => BAD_PIECES.has(x))).map(([d]) => d);
@@ -80,7 +84,7 @@ describe.each(entries)('%s', (date, p) => {
     expect(new Set(p.words).size).toBe(4);
     p.words.forEach((w, i) => {
       expect(w).toMatch(new RegExp(`^[a-z]{${WORD_LEN}}$`));
-      expect(themeWords[p.theme]).toContain(w);
+      if (!(RETIRED[date] || []).includes(w)) expect(themeWords[p.theme]).toContain(w);
       expect(p.cuts[i].join('')).toBe(w);
       expect(p.cuts[i]).toHaveLength(3);
       for (const c of p.cuts[i]) expect(c.length === 2 || c.length === 3).toBe(true);
